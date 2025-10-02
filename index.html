@@ -11,20 +11,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide-react@0.378.0/dist/lucide-react.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     
     <style>
         /* কাস্টম ফন্ট যোগ করা হচ্ছে */
         @font-face {
             font-family: 'Trio Bangla';
-            src: url('https://fonts.gstatic.com/s/notosansbengali/v23/Cn-SJs_a-JLk2sZcHrWnxv40szT6n4x3ostf7jSnlQ.woff2') format('woff2'); /* Using a similar Google font as a stand-in */
+            src: url('https://fonts.gstatic.com/s/notosansbengali/v23/Cn-SJs_a-JLk2sZcHrWnxv40szT6n4x3ostf7jSnlQ.woff2') format('woff2');
             font-weight: normal;
             font-style: normal;
         }
 
         @font-face {
             font-family: 'Al Qalam Quran Majeed';
-            src: url('https://fonts.gstatic.com/s/noto-naskh-arabic/v18/o_wd_dCg-rEW-4PPa_A9_kUl-H8a2e4h0Q4R0oI.woff2') format('woff2'); /* Using a beautiful Arabic font as a stand-in */
+            src: url('https://fonts.gstatic.com/s/noto-naskh-arabic/v18/o_wd_dCg-rEW-4PPa_A9_kUl-H8a2e4h0Q4R0oI.woff2') format('woff2');
             font-weight: normal;
             font-style: normal;
         }
@@ -45,7 +45,7 @@
         /* কালার ভ্যারিয়েবলস */
         :root {
             --bg-light: #D3DAD9;
-            --text-light: #3735E;
+            --text-light: #37353E;
             --primary-light: #44444E;
             --accent-light: #715A5A;
             --card-light: #ffffff;
@@ -84,7 +84,6 @@
         .dark .border-color { border-color: var(--accent-dark); }
         .dark .placeholder-dark::placeholder { color: #9ca3af; }
 
-
         /* ড্রয়ার মেনুর জন্য স্টাইল */
         #drawer-menu {
             transition: transform 0.3s ease-in-out;
@@ -110,7 +109,7 @@
             align-items: center;
             text-align: center;
             position: relative;
-            user-select: none; /* disables text selection on swipe */
+            user-select: none;
         }
         #slider-text-content {
             transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
@@ -122,14 +121,14 @@
             transform: translateY(-15px);
         }
         #slider-text-paragraph {
-            max-height: 5rem; /* ~3 lines */
+            max-height: 5rem;
             overflow: hidden;
             transition: max-height 0.4s ease-out;
             -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
             mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
         }
         #slider-text-paragraph.full-text {
-            max-height: 500px; /* Expansion height */
+            max-height: 500px;
             -webkit-mask-image: none;
             mask-image: none;
         }
@@ -160,6 +159,178 @@
             max-height: 300px;
             overflow-y: auto;
         }
+
+        /* সার্চ বক্স স্টাইল */
+        .search-container { position: relative; }
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            width: 20px;
+            height: 20px;
+        }
+        .search-input {
+            padding-left: 40px;
+            padding-right: 16px;
+            height: 44px;
+            border-radius: 8px;
+            border: 2px solid var(--primary-light);
+            background: var(--card-light);
+            font-size: 16px;
+            width: 100%;
+        }
+        .dark .search-input {
+            background: var(--card-dark);
+            border-color: var(--accent-dark);
+            color: var(--text-dark);
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-light);
+        }
+        .dark .search-input:focus {
+            border-color: var(--accent-dark);
+        }
+
+        /* রিচ টেক্সট এডিটর স্টাইল */
+        .rich-text-editor {
+            min-height: 120px;
+            border: 1px solid;
+            border-color: var(--primary-light);
+            border-radius: 0.25rem;
+            padding: 0.5rem;
+            overflow-y: auto;
+            background-color: var(--bg-main);
+        }
+        .dark .rich-text-editor {
+            border-color: var(--accent-dark);
+        }
+        .rich-text-editor:focus {
+            outline: 2px solid var(--accent-light);
+            border-color: transparent;
+        }
+        .rich-text-editor[placeholder]:empty::before {
+            content: attr(placeholder);
+            color: #9ca3af;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* ফুলস্ক্রিন বাটন */
+        .editor-wrapper { position: relative; }
+        .fullscreen-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+            z-index: 10;
+            background: rgba(255,255,255,0.8);
+            border-radius: 4px;
+            padding: 4px;
+        }
+        .fullscreen-btn:hover { opacity: 1; }
+        .dark .fullscreen-btn { background: rgba(0,0,0,0.8); }
+
+        /* এডিটর টুলবার */
+        #editor-toolbar {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2px;
+            padding: 8px;
+        }
+        .editor-btn {
+            padding: 6px 8px;
+            border-radius: 4px;
+            background-color: transparent;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+        }
+        .editor-btn:hover {
+            background-color: rgba(0,0,0,0.1);
+        }
+        .dark .editor-btn:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        .editor-btn.active {
+            background-color: var(--accent-light);
+            color: white;
+        }
+        .dark .editor-btn.active {
+            background-color: var(--accent-dark);
+        }
+
+        /* মোবাইল ভিউ */
+        .mobile-fab { display: none; }
+        .desktop-fab { display: flex; }
+        
+        @media (max-width: 768px) {
+            .mobile-fab { display: flex; }
+            .desktop-fab { display: none; }
+        }
+
+        /* স্ক্রল টু টপ বাটন */
+        #scroll-to-top-btn {
+            transition: all 0.3s;
+        }
+
+        /* সাব-ক্যাটাগরি স্টাইল */
+        .subcategory-item {
+            margin-left: 24px;
+            border-left: 2px solid var(--accent-light);
+            padding-left: 12px;
+        }
+        .dark .subcategory-item {
+            border-left-color: var(--accent-dark);
+        }
+        .folder-icon {
+            margin-right: 8px;
+            opacity: 0.7;
+        }
+
+        /* ট্যাগ স্টাইল */
+        .tag-link {
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+        .tag-link:hover {
+            background-color: var(--accent-light) !important;
+            color: white !important;
+            transform: translateY(-1px);
+        }
+        .dark .tag-link:hover {
+            background-color: var(--accent-dark) !important;
+        }
+
+        /* টোস্ট নোটিফিকেশন স্টাইল */
+        .toast {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-dark);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.5s, bottom 0.5s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .toast.show {
+            opacity: 1;
+            bottom: 90px;
+        }
     </style>
 </head>
 <body class="bg-main text-main">
@@ -171,16 +342,16 @@
         <header id="app-header" class="bg-primary text-white shadow-lg top-0 z-40 px-4 py-3 flex justify-between items-center">
             <div class="flex items-center space-x-4">
                  <button id="back-btn" class="p-2 hidden">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                    <i data-lucide="arrow-left"></i>
                 </button>
                 <button id="menu-btn" class="p-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    <i data-lucide="menu"></i>
                 </button>
                 <h1 id="app-title" class="text-xl md:text-2xl font-bold cursor-pointer">Sahih Islam Q&A</h1>
             </div>
             <div class="flex items-center space-x-4">
                 <button id="theme-toggle-btn" class="p-2">
-                    <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <i data-lucide="moon" id="theme-icon"></i>
                 </button>
             </div>
         </header>
@@ -190,7 +361,7 @@
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-2xl font-bold">ক্যাটাগরি</h2>
                 <button id="close-menu-btn" class="p-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    <i data-lucide="x"></i>
                 </button>
             </div>
             <nav id="category-list" class="flex-grow overflow-y-auto"></nav>
@@ -226,6 +397,9 @@
         <div class="bg-card p-8 rounded-lg shadow-xl w-full max-w-sm">
             <h2 id="category-modal-title" class="text-2xl font-bold mb-4 text-center text-accent">নতুন ক্যাটাগরি</h2>
             <input type="text" id="category-name-input" placeholder="ক্যাটাগরির নাম" class="w-full p-2 mb-4 border border-color rounded bg-main placeholder-dark">
+            <select id="category-parent-select" class="w-full p-2 mb-4 border border-color rounded bg-main">
+                <option value="">মূল ক্যাটাগরি</option>
+            </select>
             <button id="category-submit-btn" class="w-full bg-accent text-white p-2 rounded hover:opacity-90">যোগ করুন</button>
             <button id="category-modal-close-btn" class="w-full mt-2 text-gray-500">বন্ধ করুন</button>
         </div>
@@ -244,19 +418,43 @@
     </div>
     
     <!-- Scroll to Top Button -->
-    <button id="scroll-to-top-btn" class="hidden fixed bottom-6 right-6 bg-accent text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center z-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    <button id="scroll-to-top-btn" class="hidden fixed bottom-20 right-6 bg-accent text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center z-50">
+        <i data-lucide="arrow-up"></i>
     </button>
 
+    <!-- ফুলস্ক্রিন এডিটর মোডাল -->
+    <div id="fullscreen-editor-modal" class="fixed inset-0 bg-main z-[60] hidden flex-col">
+        <div class="flex items-center justify-between p-3 bg-card border-b border-color">
+            <div class="flex items-center space-x-2">
+                <button class="editor-btn" data-command="bold" title="বোল্ড">
+                    <i data-lucide="bold" class="h-4 w-4"></i>
+                </button>
+                <button class="editor-btn" data-command="italic" title="ইটালিক">
+                    <i data-lucide="italic" class="h-4 w-4"></i>
+                </button>
+                <button class="editor-btn" data-command="underline" title="আন্ডারলাইন">
+                    <i data-lucide="underline" class="h-4 w-4"></i>
+                </button>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button id="minimize-fullscreen-editor" class="editor-btn" title="ছোট করুন">
+                    <i data-lucide="minimize" class="h-4 w-4"></i>
+                </button>
+                <button id="close-fullscreen-editor" class="bg-accent text-white px-4 py-1 rounded text-sm hover:opacity-90">
+                    সম্পূর্ণ
+                </button>
+            </div>
+        </div>
+        <div id="fullscreen-editor-content" contenteditable="true" class="w-full flex-grow p-4 border border-color bg-card overflow-y-auto text-lg focus:outline-none"></div>
+    </div>
 
     <script type="module">
         // Firebase SDK ইম্পোর্ট
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, serverTimestamp, getDocs, query, where, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getPerformance } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-performance.js";
-
-        // আপনার Firebase কনফিগারেশন
+        import { getFirestore, doc, getDoc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, serverTimestamp, getDocs, query, where, enableIndexedDbPersistence, orderBy } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Firebase কনফিগারেশন
         const firebaseConfig = {
           apiKey: "AIzaSyALcKVEt--G7ROc4XC3x3_UbPv6VIJvMCk",
           authDomain: "sahih-qa-bccf8.firebaseapp.com",
@@ -266,29 +464,31 @@
           appId: "1:933643670927:web:ee53282c6d500317d327fa"
         };
 
-        // Firebase ইনিশিয়ালাইজেশন
+        // Firebase ইনিশিয়ালাইজেশন
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         
         // অফলাইন ডেটা চালু করা হচ্ছে
-        enableIndexedDbPersistence(db).catch((err) => {
-            if (err.code == 'failed-precondition') {
-                // একাধিক ট্যাব খোলা থাকলে এই সমস্যা হতে পারে
-                console.warn('Firebase persistence failed: multiple tabs open.');
-            } else if (err.code == 'unimplemented') {
-                // ব্রাউজার সাপোর্ট না করলে এই সমস্যা হতে পারে
-                console.warn('Firebase persistence is not available in this browser.');
-            }
-        });
+        try {
+            enableIndexedDbPersistence(db).catch((err) => {
+                if (err.code == 'failed-precondition') {
+                    console.warn('Firebase persistence failed: multiple tabs open.');
+                } else if (err.code == 'unimplemented') {
+                    console.warn('Firebase persistence is not available in this browser.');
+                }
+            });
+        } catch (error) {
+            console.warn('Offline persistence not supported in this environment');
+        }
 
         const auth = getAuth(app);
-        const perf = getPerformance(app);
 
         // গ্লোবাল ভ্যারিয়েবল
         let isAdmin = false;
         let navigationHistory = [];
-        let sliderInterval; // স্লাইডার অ্যানিমেশনের জন্য
-        let allSearchableContent = []; // 全コンテンツ検索用
+        let sliderInterval;
+        let allSearchableContent = [];
+        let allCategories = [];
         
         // DOM এলিমেন্টস
         const mainContent = document.getElementById('main-content');
@@ -300,33 +500,89 @@
         const backBtn = document.getElementById('back-btn');
         const menuBtn = document.getElementById('menu-btn');
 
+        // ---- ফুলস্ক্রিন এডিটর ম্যানেজমেন্ট ----
+        let activeEditorTargetId = null;
+        const fullscreenModal = document.getElementById('fullscreen-editor-modal');
+        const fullscreenEditor = document.getElementById('fullscreen-editor-content');
+        const closeFullscreenBtn = document.getElementById('close-fullscreen-editor');
+        const minimizeFullscreenBtn = document.getElementById('minimize-fullscreen-editor');
+
+        function openFullscreenEditor(targetId) {
+            const targetEditor = document.getElementById(targetId);
+            if (!targetEditor) return;
+            
+            activeEditorTargetId = targetId;
+            fullscreenEditor.innerHTML = targetEditor.innerHTML;
+            
+            if (targetId.includes('arabic')) {
+                fullscreenEditor.dir = 'rtl';
+                fullscreenEditor.classList.add('arabic-text');
+            } else {
+                fullscreenEditor.dir = 'ltr';
+                fullscreenEditor.classList.remove('arabic-text');
+            }
+            
+            fullscreenModal.classList.remove('hidden');
+            fullscreenModal.classList.add('flex');
+            lucide.createIcons();
+            fullscreenEditor.focus();
+        }
+
+        function closeFullscreenEditor() {
+            if (activeEditorTargetId) {
+                const targetEditor = document.getElementById(activeEditorTargetId);
+                if (targetEditor) {
+                    targetEditor.innerHTML = fullscreenEditor.innerHTML;
+                }
+            }
+            fullscreenModal.classList.add('hidden');
+            fullscreenModal.classList.remove('flex');
+            activeEditorTargetId = null;
+        }
+
+        function minimizeFullscreenEditor() {
+            closeFullscreenEditor();
+        }
+
+        closeFullscreenBtn.addEventListener('click', closeFullscreenEditor);
+        minimizeFullscreenBtn.addEventListener('click', minimizeFullscreenEditor);
+
+        // ফুলস্ক্রিন টুলবার ইভেন্ট হ্যান্ডলিং
+        fullscreenModal.addEventListener('click', (e) => {
+            const btn = e.target.closest('.editor-btn');
+            if (btn && btn.dataset.command) {
+                const command = btn.dataset.command;
+                document.execCommand(command, false, null);
+                fullscreenEditor.focus();
+            }
+        });
+
         // --- থিম ম্যানেজমেন্ট ---
         const applyTheme = (theme) => {
             if (theme === 'dark') {
                 document.documentElement.classList.add('dark');
-                themeIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+                themeIcon.setAttribute('data-lucide', 'sun');
             } else {
                 document.documentElement.classList.remove('dark');
-                themeIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+                themeIcon.setAttribute('data-lucide', 'moon');
             }
+            lucide.createIcons();
+            
+            // LocalStorage-এ থিম সেভ করুন
+            localStorage.setItem('theme', theme);
         };
 
         themeToggleBtn.addEventListener('click', () => {
             const currentTheme = localStorage.getItem('theme') || 'light';
             const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            localStorage.setItem('theme', newTheme);
             applyTheme(newTheme);
         });
 
-        // --- ন্যাভিগেশন এবং ড্রয়ার মেনু ---
+        // --- ন্যাভিগেশন এবং ড্রয়ার মেনু ---
         const updateBackButtonVisibility = () => {
-            if (navigationHistory.length > 0) {
-                backBtn.classList.remove('hidden');
-                menuBtn.classList.add('hidden');
-            } else {
-                backBtn.classList.add('hidden');
-                menuBtn.classList.remove('hidden');
-            }
+            const hasHistory = navigationHistory.length > 0;
+            backBtn.classList.toggle('hidden', !hasHistory);
+            menuBtn.classList.toggle('hidden', hasHistory);
         };
 
         const goBack = () => {
@@ -339,7 +595,6 @@
 
         backBtn.addEventListener('click', goBack);
 
-        const closeMenuBtn = document.getElementById('close-menu-btn');
         const drawerMenu = document.getElementById('drawer-menu');
         const overlay = document.getElementById('overlay');
 
@@ -349,10 +604,16 @@
         };
 
         menuBtn.addEventListener('click', toggleMenu);
-        closeMenuBtn.addEventListener('click', toggleMenu);
+        document.getElementById('close-menu-btn').addEventListener('click', toggleMenu);
         overlay.addEventListener('click', toggleMenu);
-        appTitle.addEventListener('click', () => renderHomePage());
 
+        // App title click handler - home page navigation
+        appTitle.addEventListener('click', () => {
+            if (drawerMenu.classList.contains('open')) toggleMenu();
+            navigationHistory = [];
+            updateBackButtonVisibility();
+            renderHomePage();
+        });
 
         // --- কাস্টম মোডাল ফাংশন ---
         const confirmModal = document.getElementById('confirm-modal');
@@ -383,19 +644,37 @@
             confirmModalNo.addEventListener('click', noListener);
         };
 
+        // --- টোস্ট নোটিফিকেশন ---
+        function showToast(message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
 
         // --- অথেনটিকেশন এবং এডমিন ম্যানেজমেন্ট ---
         onAuthStateChanged(auth, async (user) => {
+            isAdmin = false;
             if (user) {
-                const adminDocRef = doc(db, "admins", user.uid);
-                const adminDoc = await getDoc(adminDocRef);
-                isAdmin = adminDoc.exists();
-            } else {
-                isAdmin = false;
+                try {
+                    const adminDoc = await getDoc(doc(db, "admins", user.uid));
+                    isAdmin = adminDoc.exists();
+                } catch (error) {
+                    console.error("Error checking admin status:", error);
+                }
             }
             renderAdminUI();
             fetchCategories();
-            fetchAllContentForSearch(); // Fetch all content after auth state is known
+            fetchAllContentForSearch();
         });
 
         const adminLoginModal = document.getElementById('admin-login-modal');
@@ -411,10 +690,8 @@
             const email = document.getElementById('admin-email').value;
             const password = document.getElementById('admin-password').value;
             signInWithEmailAndPassword(auth, email, password)
-                .then(async (userCredential) => {
-                    const user = userCredential.user;
-                    const adminDocRef = doc(db, "admins", user.uid);
-                    const adminDoc = await getDoc(adminDocRef);
+                .then(async ({ user }) => {
+                    const adminDoc = await getDoc(doc(db, "admins", user.uid));
                     if (adminDoc.exists()) {
                          adminLoginModal.classList.add('hidden');
                     } else {
@@ -423,51 +700,59 @@
                         loginError.classList.remove('hidden');
                     }
                 })
-                .catch(error => {
-                    loginError.textContent = 'লগইন ব্যর্থ হয়েছে। ইমেইল বা পাসওয়ার্ড ভুল।';
+                .catch(() => {
+                    loginError.textContent = 'লগইন ব্যর্থ হয়েছে। ইমেইল বা পাসওয়ার্ড ভুল।';
                     loginError.classList.remove('hidden');
                 });
         });
         
-        // Category Modal Logic
         const categoryModal = document.getElementById('category-modal');
-        const categoryModalTitle = document.getElementById('category-modal-title');
-        const categoryNameInput = document.getElementById('category-name-input');
-        const categorySubmitBtn = document.getElementById('category-submit-btn');
         let currentEditingCategoryId = null;
 
         document.getElementById('category-modal-close-btn').addEventListener('click', () => categoryModal.classList.add('hidden'));
 
-        const showCategoryModal = (isEditing = false, categoryId = null, currentName = '') => {
+        const showCategoryModal = (isEditing = false, categoryId = null, currentName = '', currentParentId = '') => {
             currentEditingCategoryId = categoryId;
-            if (isEditing) {
-                categoryModalTitle.textContent = 'ক্যাটাগরি সম্পাদনা';
-                categoryNameInput.value = currentName;
-                categorySubmitBtn.textContent = 'সংরক্ষণ করুন';
-            } else {
-                categoryModalTitle.textContent = 'নতুন ক্যাটাগরি';
-                categoryNameInput.value = '';
-                categorySubmitBtn.textContent = 'যোগ করুন';
-            }
+            document.getElementById('category-modal-title').textContent = isEditing ? 'ক্যাটাগরি সম্পাদনা' : 'নতুন ক্যাটাগরি';
+            document.getElementById('category-name-input').value = currentName;
+            document.getElementById('category-submit-btn').textContent = isEditing ? 'সংরক্ষণ করুন' : 'যোগ করুন';
+            
+            // প্যারেন্ট ক্যাটাগরি সিলেক্ট পপুলেট করুন
+            const parentSelect = document.getElementById('category-parent-select');
+            parentSelect.innerHTML = '<option value="">মূল ক্যাটাগরি</option>';
+            
+            allCategories.forEach(cat => {
+                if (cat.id !== categoryId) { // নিজেকে প্যারেন্ট হিসেবে সিলেক্ট করতে দেবেনা
+                    parentSelect.innerHTML += `<option value="${cat.id}" ${currentParentId === cat.id ? 'selected' : ''}>${cat.name}</option>`;
+                }
+            });
+            
             categoryModal.classList.remove('hidden');
         };
 
-        categorySubmitBtn.addEventListener('click', () => {
-            const name = categoryNameInput.value.trim();
+        document.getElementById('category-submit-btn').addEventListener('click', () => {
+            const name = document.getElementById('category-name-input').value.trim();
+            const parentId = document.getElementById('category-parent-select').value;
             if (!name) return;
-
+            
+            const categoryData = { 
+                name, 
+                parentId: parentId || null,
+                createdAt: serverTimestamp() 
+            };
+            
             if (currentEditingCategoryId) {
-                // Editing existing category
-                updateDoc(doc(db, "categories", currentEditingCategoryId), { name: name });
-            } else {
-                // Adding new category
-                addDoc(collection(db, "categories"), { name: name, createdAt: serverTimestamp() });
+                // এডিট মোড - createdAt রাখবেন না
+                delete categoryData.createdAt;
+                categoryData.updatedAt = serverTimestamp();
             }
-            categoryModal.classList.add('hidden');
+            
+            const promise = currentEditingCategoryId 
+                ? updateDoc(doc(db, "categories", currentEditingCategoryId), categoryData) 
+                : addDoc(collection(db, "categories"), categoryData);
+                
+            promise.then(() => categoryModal.classList.add('hidden'));
         });
-
-
-        const handleLogout = () => signOut(auth).catch(console.error);
 
         function renderAdminUI() {
             if (isAdmin) {
@@ -483,7 +768,7 @@
                     renderMarqueeManagementPage();
                     toggleMenu();
                 });
-                document.getElementById('logout-btn').addEventListener('click', handleLogout);
+                document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
             } else {
                 adminSectionDrawer.innerHTML = `<button id="admin-login-btn" class="w-full bg-accent text-white p-2 rounded">এডমিন লগইন</button>`;
                 document.getElementById('admin-login-btn').addEventListener('click', () => adminLoginModal.classList.remove('hidden'));
@@ -491,48 +776,61 @@
         }
         
         // --- ডাটা রেন্ডারিং ফাংশন ---
+        function renderMainContent(html) {
+            mainContent.innerHTML = html;
+            lucide.createIcons();
+        }
 
         const renderHomePage = () => {
             navigationHistory = [];
             updateBackButtonVisibility();
             clearInterval(sliderInterval); 
 
-            mainContent.innerHTML = `
+            renderMainContent(`                 
                 <div class="relative mb-4">
-                    <input type="text" id="global-search-box" placeholder="সম্পূর্ণ অ্যাপে সার্চ করুন..." class="w-full p-3 pl-10 rounded-lg border-2 border-color bg-card focus:outline-none focus:border-accent placeholder-dark">
-                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <div id="global-search-results" class="absolute top-full left-0 right-0 bg-card shadow-lg z-50 rounded-b-lg hidden search-results-container"></div>
+                    <div class="search-container">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="global-search-box" placeholder="সম্পূর্ণ অ্যাপে সার্চ করুন..." class="search-input w-full focus:outline-none placeholder-dark">
+                        <div id="global-search-results" class="absolute top-full left-0 right-0 bg-card shadow-lg z-50 rounded-b-lg hidden search-results-container mt-1 border border-color"></div>
+                    </div>
                 </div>
-
-                <div id="slider-card" class="bg-card shadow-md rounded-lg p-6 text-accent font-semibold relative text-lg mb-6 border border-black/10 dark:border-white/10">
+                <div id="slider-card" class="bg-card shadow-md rounded-lg p-6 text-accent font-semibold relative text-lg mb-6 border border-black/10 dark:border-white/10">                     
                     <div id="slider-text-content" class="w-full px-8">
-                        <p id="slider-text-paragraph"></p>
-                    </div>
-                    <button id="read-more-btn" class="hidden absolute bottom-2 right-4 text-sm font-bold text-accent hover:underline">আরও পড়ুন</button>
-                    <button id="slider-prev-btn" class="slider-nav-btn left-2 hidden">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                    </button>
-                    <button id="slider-next-btn" class="slider-nav-btn right-2 hidden">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                    </button>
-                </div>
-                <div id="latest-questions-section">
-                    <h2 class="text-2xl font-bold text-accent mb-4">সর্বশেষ সংযোজন</h2>
+                        <p id="slider-text-paragraph" class="text-center">স্লাইডার টেক্সট লোড হচ্ছে...</p>
+                    </div>                     
+                    <button id="read-more-btn" class="hidden absolute bottom-2 right-4 text-sm font-bold text-accent hover:underline">আরও পড়ুন</button>                     
+                    <button id="slider-prev-btn" class="slider-nav-btn left-2 hidden"><i data-lucide="chevron-left"></i></button>                     
+                    <button id="slider-next-btn" class="slider-nav-btn right-2 hidden"><i data-lucide="chevron-right"></i></button>                 
+                </div>                 
+                <div id="latest-questions-section">                     
+                    <h2 class="text-2xl font-bold text-accent mb-4">সর্বশেষ সংযোজন</h2>                     
                     <div id="latest-questions-container" class="space-y-4">
-                        <p class="text-center p-4">লোড হচ্ছে...</p>
-                    </div>
+                        <div class="text-center p-4">
+                            <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
+                            <p class="mt-2">সর্বশেষ প্রশ্ন লোড হচ্ছে...</p>
+                        </div>
+                    </div>                 
                 </div>
-            `;
+            `);
             
-            renderLatestQuestions();
-            setupSearchBox('global-search-box', 'global-search-results', () => allSearchableContent);
+            // সার্চ বক্স সেটআপ
+            setupSearchBox("global-search-box", "global-search-results", () => allSearchableContent);
+            
+            // স্লাইডার এবং সর্বশেষ প্রশ্ন লোড করুন
+            loadSliderContent();
+            loadLatestQuestions();
+        };
 
-            const sliderCard = document.getElementById('slider-card');
-            const sliderTextContent = document.getElementById('slider-text-content');
-            const sliderTextParagraph = document.getElementById('slider-text-paragraph');
-            const readMoreBtn = document.getElementById('read-more-btn');
-            const prevBtn = document.getElementById('slider-prev-btn');
-            const nextBtn = document.getElementById('slider-next-btn');
+        // স্লাইডার কন্টেন্ট লোড করার ফাংশন
+        function loadSliderContent() {
+            const sliderCard = document.getElementById("slider-card");
+            const sliderTextContent = document.getElementById("slider-text-content");
+            const sliderTextParagraph = document.getElementById("slider-text-paragraph");
+            const readMoreBtn = document.getElementById("read-more-btn");
+            const prevBtn = document.getElementById("slider-prev-btn");
+            const nextBtn = document.getElementById("slider-next-btn");
+            
+            if (!sliderTextParagraph) return;
             
             const q = query(collection(db, "marqueeTexts"), where("active", "==", true));
             
@@ -541,9 +839,9 @@
                 let texts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
                 if (texts.length === 0) {
-                    sliderTextParagraph.textContent = 'কোনো বার্তা নেই।';
-                    prevBtn.classList.add('hidden');
-                    nextBtn.classList.add('hidden');
+                    sliderTextParagraph.textContent = "কোনো সক্রিয় বার্তা নেই";
+                    if (prevBtn) prevBtn.classList.add("hidden");
+                    if (nextBtn) nextBtn.classList.add("hidden");
                     return;
                 }
 
@@ -551,28 +849,34 @@
                 let currentIndex = 0;
 
                 const displaySlide = (index) => {
-                    sliderTextContent.classList.add('fading-out');
+                    if (sliderTextContent) sliderTextContent.classList.add("fading-out");
                     setTimeout(() => {
-                        const text = texts[index];
-                        sliderTextParagraph.textContent = text.content;
-                        sliderTextParagraph.classList.remove('full-text', 'no-clamp');
-                        readMoreBtn.classList.add('hidden');
-                        readMoreBtn.textContent = 'আরও পড়ুন';
+                        const textData = texts[index];
+                        if (sliderTextParagraph) {
+                            sliderTextParagraph.textContent = textData.content;
+                            sliderTextParagraph.classList.remove("full-text", "no-clamp");
+                        }
+                        if (readMoreBtn) {
+                            readMoreBtn.classList.add("hidden");
+                            readMoreBtn.textContent = "আরও পড়ুন";
+                        }
                         
-                        if (text.content.length > 180) {
-                            readMoreBtn.classList.remove('hidden');
+                        if (textData.content.length > 180) {
+                            if (readMoreBtn) readMoreBtn.classList.remove("hidden");
                         } else {
-                            sliderTextParagraph.classList.add('no-clamp');
+                            if (sliderTextParagraph) sliderTextParagraph.classList.add("no-clamp");
                         }
 
-                        sliderTextContent.onclick = () => {
-                            if (text.categoryId && text.questionId) {
-                                navigationHistory.push(renderHomePage);
-                                updateBackButtonVisibility();
-                                renderContentDetail(text.categoryId, text.questionId);
-                            }
-                        };
-                        sliderTextContent.classList.remove('fading-out');
+                        if (sliderTextContent) {
+                            sliderTextContent.onclick = () => {
+                                if (textData.categoryId && textData.questionId) {
+                                    navigationHistory.push(renderHomePage);
+                                    updateBackButtonVisibility();
+                                    renderContentDetail(textData.categoryId, textData.questionId);
+                                }
+                            };
+                            sliderTextContent.classList.remove("fading-out");
+                        }
                     }, 500);
                 };
                 
@@ -599,75 +903,74 @@
                 resetInterval();
 
                 if (texts.length > 1) {
-                    prevBtn.classList.remove('hidden');
-                    nextBtn.classList.remove('hidden');
+                    if (prevBtn) prevBtn.classList.remove("hidden");
+                    if (nextBtn) nextBtn.classList.remove("hidden");
                 } else {
-                    prevBtn.classList.add('hidden');
-                    nextBtn.classList.add('hidden');
+                    if (prevBtn) prevBtn.classList.add("hidden");
+                    if (nextBtn) nextBtn.classList.add("hidden");
                 }
 
-                nextBtn.onclick = nextSlide;
-                prevBtn.onclick = prevSlide;
-
-                readMoreBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    sliderTextParagraph.classList.toggle('full-text');
-                    if (sliderTextParagraph.classList.contains('full-text')) {
-                        clearInterval(sliderInterval); // Pause slider when expanded
-                        readMoreBtn.textContent = 'সংক্ষিপ্ত করুন';
-                    } else {
-                        resetInterval(); // Resume slider when collapsed
-                        readMoreBtn.textContent = 'আরও পড়ুন';
-                    }
-                };
-
-                let touchStartX = 0;
-                sliderCard.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-                sliderCard.addEventListener('touchend', (e) => {
-                    let touchEndX = e.changedTouches[0].screenX;
-                    if (touchStartX - touchEndX > 50) nextSlide();
-                    else if (touchEndX - touchStartX > 50) prevSlide();
-                });
-            });
-        };
-
-        async function fetchAllContentForSearch() {
-             try {
-                const categoriesSnapshot = await getDocs(collection(db, "categories"));
-                const promises = categoriesSnapshot.docs.map(async (categoryDoc) => {
-                    const questionsSnapshot = await getDocs(collection(db, "categories", categoryDoc.id, "questions"));
-                    return questionsSnapshot.docs.map(questionDoc => ({
-                        id: questionDoc.id,
-                        categoryId: categoryDoc.id,
-                        categoryName: categoryDoc.data().name,
-                        ...questionDoc.data()
-                    }));
-                });
-                const allContentArrays = await Promise.all(promises);
-                allSearchableContent = allContentArrays.flat();
+                if (nextBtn) nextBtn.onclick = nextSlide;
+                if (prevBtn) prevBtn.onclick = prevSlide;
                 
-                // After fetching, re-render the latest questions section if it exists
-                if (document.getElementById('latest-questions-container')) {
-                    renderLatestQuestions();
+                if (readMoreBtn) {
+                    readMoreBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        if (sliderTextParagraph) {
+                            sliderTextParagraph.classList.toggle("full-text");
+                            if (sliderTextParagraph.classList.contains("full-text")) {
+                                clearInterval(sliderInterval);
+                                readMoreBtn.textContent = "সংক্ষিপ্ত করুন";
+                            } else {
+                                resetInterval();
+                                readMoreBtn.textContent = "আরও পড়ুন";
+                            }
+                        }
+                    };
                 }
-            } catch (error) {
-                console.error("Error fetching all content for search:", error);
-            }
+                
+                let touchStartX = 0;
+                if (sliderCard) {
+                    sliderCard.addEventListener("touchstart", (e) => {
+                        touchStartX = e.changedTouches[0].screenX;
+                    }, { passive: true });
+                    
+                    sliderCard.addEventListener("touchend", (e) => {
+                        let touchEndX = e.changedTouches[0].screenX;
+                        if (touchStartX - touchEndX > 50) {
+                            nextSlide();
+                        } else if (touchEndX - touchStartX > 50) {
+                            prevSlide();
+                        }
+                    });
+                }
+            }, (error) => {
+                console.error("Error loading slider content:", error);
+                if (sliderTextParagraph) {
+                    sliderTextParagraph.textContent = "বার্তা লোড করতে সমস্যা হচ্ছে";
+                }
+            });
         }
-        
-        async function renderLatestQuestions() {
+
+        // সর্বশেষ প্রশ্ন লোড করার ফাংশন
+        async function loadLatestQuestions() {
             const container = document.getElementById('latest-questions-container');
             if (!container) return;
-            // Use the already fetched data if available
-            if (allSearchableContent.length > 0) {
-                const sortedContent = [...allSearchableContent].sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+            try {
+                // সরাসরি সব কন্টেন্ট ফেচ করুন
+                const content = await fetchAllContentForSearch();
                 
-                if (sortedContent.length === 0) {
-                    container.innerHTML = '<p class="text-center text-gray-500 p-4">এখনও কোনো প্রশ্ন বা প্রবন্ধ যোগ করা হয়নি।</p>';
+                if (content.length === 0) {
+                    container.innerHTML = '<p class="text-center text-gray-500 p-4">এখনও কোনো প্রশ্ন বা প্রবন্ধ যোগ করা হয়নি।</p>';
                     return;
                 }
 
-                container.innerHTML = sortedContent.slice(0, 15).map(q => `
+                // সবচেয়ে সাম্প্রতিক কন্টেন্টগুলো সাজান
+                const sortedContent = [...content].sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                const latestQuestions = sortedContent.slice(0, 15);
+
+                container.innerHTML = latestQuestions.map(q => `
                     <div class="bg-card shadow-md rounded-lg p-4">
                         <h3 class="text-lg font-semibold text-accent mb-1">
                             <a href="#" class="latest-question-title-link" data-question-id="${q.id}" data-category-id="${q.categoryId}">${q.title}</a>
@@ -676,8 +979,9 @@
                             ক্যাটাগরি: <a href="#" class="latest-question-category-link text-blue-600 dark:text-blue-400 hover:underline" data-category-id="${q.categoryId}" data-category-name="${q.categoryName}">${q.categoryName}</a>
                         </p>
                     </div>
-                `).join('');
+                `).join("");
 
+                // ইভেন্ট লিসেনার যোগ করুন
                 container.querySelectorAll('.latest-question-title-link').forEach(link => {
                     link.addEventListener('click', e => {
                         e.preventDefault();
@@ -699,60 +1003,148 @@
                         renderQuestions(categoryId, categoryName);
                     });
                 });
-            } else {
-                 // Fallback if data isn't ready, which is unlikely if called from homepage
-                 container.innerHTML = '<p class="text-center p-4">লোড হচ্ছে...</p>';
+
+            } catch (error) {
+                console.error("Error loading latest questions:", error);
+                container.innerHTML = '<p class="text-center text-red-500 p-4">ডেটা লোড করতে সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।</p>';
             }
         }
 
+        // সার্চের জন্য সব কন্টেন্ট ফেচ করার ফাংশন
+        async function fetchAllContentForSearch() {
+            try {
+                // ক্যাটাগরি গুলো ফেচ করুন
+                const categoriesSnapshot = await getDocs(collection(db, "categories"));
+                const allContent = [];
+                
+                // প্রতিটি ক্যাটাগরির জন্য প্রশ্নগুলো ফেচ করুন
+                for (const categoryDoc of categoriesSnapshot.docs) {
+                    try {
+                        const questionsSnapshot = await getDocs(collection(db, "categories", categoryDoc.id, "questions"));
+                        
+                        questionsSnapshot.docs.forEach(questionDoc => {
+                            allContent.push({
+                                id: questionDoc.id,
+                                categoryId: categoryDoc.id,
+                                categoryName: categoryDoc.data().name,
+                                ...questionDoc.data()
+                            });
+                        });
+                    } catch (error) {
+                        console.error(`Error fetching questions for category ${categoryDoc.id}:`, error);
+                        // একটি ক্যাটাগরিতে ত্রুটি হলে বাকিগুলো চালিয়ে যান
+                        continue;
+                    }
+                }
+                
+                allSearchableContent = allContent;
+                return allContent;
+                
+            } catch (error) {
+                console.error("Error fetching all content for search:", error);
+                // ত্রুটি ঘটলে খালি অ্যারে রিটার্ন করুন
+                allSearchableContent = [];
+                return [];
+            }
+        }
 
         function fetchCategories() {
             onSnapshot(collection(db, "categories"), (snapshot) => {
-                let html = '';
-                snapshot.docs.forEach(doc => {
-                    html += `
-                    <div class="flex items-center justify-between hover:bg-gray-700 rounded p-2 group">
-                        <a href="#" class="block py-2 text-lg flex-grow category-link" data-id="${doc.id}" data-name="${doc.data().name}">${doc.data().name}</a>
-                        ${isAdmin ? `<div class="flex items-center">
-                            <button class="edit-category-btn text-blue-400 p-1" data-id="${doc.id}" data-name="${doc.data().name}">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-                            </button>
-                            <button class="delete-category-btn text-red-400 p-1" data-id="${doc.id}">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
-                            </button>
-                        </div>` : ''}
-                    </div>`;
-                });
-                categoryList.innerHTML = html;
-
-                document.querySelectorAll('.category-link').forEach(link => {
-                    link.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        navigationHistory.push(renderHomePage);
-                        updateBackButtonVisibility();
-                        renderQuestions(e.target.dataset.id, e.target.dataset.name);
-                        toggleMenu();
-                    });
-                });
+                allCategories = snapshot.docs.map(doc => ({ 
+                    id: doc.id, 
+                    ...doc.data() 
+                }));
                 
-                if (isAdmin) {
-                    document.querySelectorAll('.edit-category-btn').forEach(button => {
-                        button.addEventListener('click', (e) => {
-                           const target = e.currentTarget;
-                           showCategoryModal(true, target.dataset.id, target.dataset.name);
-                        });
-                    });
-
-                    document.querySelectorAll('.delete-category-btn').forEach(button => {
-                       button.addEventListener('click', (e) => {
-                            const id = e.currentTarget.dataset.id;
-                            showConfirm('ক্যাটাগরি মুছে ফেলুন', 'আপনি কি সত্যিই এই ক্যাটাগরি মুছে ফেলতে চান?', () => {
-                               deleteDoc(doc(db, "categories", id));
-                            });
-                       });
-                    });
-                }
+                // ক্যাটাগরি ট্রি বিল্ড করুন - সমস্ত ক্যাটাগরি দেখাবে
+                renderAllCategories(allCategories);
             });
+        }
+
+        function renderAllCategories(categories) {
+            let html = "";
+            
+            // প্রথমে সব ক্যাটাগরি রেন্ডার করুন (parentId null বা undefined)
+            const mainCategories = categories.filter(cat => !cat.parentId);
+            const subCategories = categories.filter(cat => cat.parentId);
+            
+            mainCategories.forEach(category => {
+                html += renderCategoryItem(category, categories, 0);
+            });
+            
+            categoryList.innerHTML = html;
+
+            // ইভেন্ট লিসেনারস
+            document.querySelectorAll('.category-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navigationHistory.push(renderHomePage);
+                    updateBackButtonVisibility();
+                    renderQuestions(e.target.dataset.id, e.target.dataset.name);
+                    toggleMenu();
+                });
+            });
+            
+            if (isAdmin) {
+                document.querySelectorAll('.edit-category-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                      const target = e.currentTarget;
+                      showCategoryModal(true, target.dataset.id, target.dataset.name, target.dataset.parentId || '');
+                    });
+                });
+
+                document.querySelectorAll('.delete-category-btn').forEach(button => {
+                  button.addEventListener('click', (e) => {
+                        const id = e.currentTarget.dataset.id;
+                        showConfirm("ক্যাটাগরি মুছে ফেলুন", "আপনি কি সত্যিই এই ক্যাটাগরি মুছে ফেলতে চান?", () => deleteDoc(doc(db, "categories", id)));
+                  });
+                });
+
+                document.querySelectorAll('.add-subcategory-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const parentId = e.currentTarget.dataset.parentId;
+                        showCategoryModal(false, null, '', parentId);
+                    });
+                });
+            }
+            lucide.createIcons();
+        }
+
+        function renderCategoryItem(category, allCategories, level) {
+            const indentClass = level > 0 ? 'subcategory-item' : '';
+            const folderIcon = level > 0 ? '📁' : '📂';
+            const marginLeft = level * 20;
+            
+            let html = `
+                <div class="flex items-center justify-between hover:bg-gray-700 rounded p-2 group ${indentClass}" style="margin-left: ${marginLeft}px">
+                    <div class="flex items-center flex-grow">
+                        <span class="folder-icon mr-2">${folderIcon}</span>
+                        <a href="#" class="block py-2 text-lg flex-grow category-link" data-id="${category.id}" data-name="${category.name}">
+                            ${category.name}
+                        </a>
+                    </div>
+                    ${isAdmin ? `
+                        <div class="flex items-center">
+                            <button class="edit-category-btn text-blue-400 p-1" data-id="${category.id}" data-name="${category.name}" data-parent-id="${category.parentId || ''}">
+                                <i data-lucide="pencil"></i>
+                            </button>
+                            <button class="delete-category-btn text-red-400 p-1" data-id="${category.id}">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                            <button class="add-subcategory-btn text-green-400 p-1 ml-1" data-parent-id="${category.id}">
+                                <i data-lucide="folder-plus"></i>
+                            </button>
+                        </div>
+                    ` : ""}
+                </div>
+            `;
+            
+            // চাইল্ড ক্যাটাগরিগুলো রেন্ডার করুন
+            const children = allCategories.filter(cat => cat.parentId === category.id);
+            children.forEach(child => {
+                html += renderCategoryItem(child, allCategories, level + 1);
+            });
+            
+            return html;
         }
         
         function setupSearchBox(inputId, resultsId, contentSourceFunction) {
@@ -777,15 +1169,10 @@
                 );
 
                 if (filtered.length > 0) {
-                    resultsContainer.innerHTML = filtered.map(item => `
-                        <div class="p-3 border-b border-gray-200 dark:border-gray-600 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 search-result-item" data-id="${item.id}" data-category-id="${item.categoryId}">
-                            <p class="font-semibold">${item.title}</p>
-                            <p class="text-sm text-gray-500">${item.categoryName}</p>
-                        </div>
-                    `).join('');
+                    resultsContainer.innerHTML = filtered.map(item => `                        <div class="p-3 border-b border-gray-200 dark:border-gray-600 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 search-result-item" data-id="${item.id}" data-category-id="${item.categoryId}">                             <p class="font-semibold">${item.title}</p>                             <p class="text-sm text-gray-500">${item.categoryName}</p>                         </div>`).join("");
                     resultsContainer.classList.remove('hidden');
                 } else {
-                    resultsContainer.innerHTML = '<p class="p-3 text-center text-gray-500">কোনো ফলাফল পাওয়া যায়নি।</p>';
+                    resultsContainer.innerHTML = '<p class="p-3 text-center text-gray-500">কোনো ফলাফল পাওয়া যায়নি।</p>';
                     resultsContainer.classList.remove('hidden');
                 }
             });
@@ -798,7 +1185,7 @@
                     navigationHistory.push(() => document.getElementById(inputId).value ? renderQuestions(categoryId, '') : renderHomePage());
                     updateBackButtonVisibility();
                     renderContentDetail(categoryId, contentId);
-                    searchBox.value = '';
+                    searchBox.value = "";
                     resultsContainer.classList.add('hidden');
                 }
             });
@@ -810,21 +1197,34 @@
             });
         }
 
-
         function renderQuestions(categoryId, categoryName) {
-            mainContent.innerHTML = `
+            renderMainContent(`
                 <div class="mb-6">
                     <h2 class="text-3xl font-bold text-accent">${categoryName}</h2>
-                     <div class="relative mt-4">
-                        <input type="text" id="category-search-box" placeholder="এই ক্যাটাগরিতে সার্চ করুন..." class="w-full p-3 pl-10 rounded-lg border-2 border-color bg-card focus:outline-none focus:border-accent placeholder-dark">
-                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        <div id="category-search-results" class="absolute top-full left-0 right-0 bg-card shadow-lg z-50 rounded-b-lg hidden search-results-container"></div>
+                    <div class="relative mt-4">
+                        <div class="search-container">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="category-search-box" placeholder="এই ক্যাটাগরিতে সার্চ করুন..." class="search-input w-full focus:outline-none placeholder-dark">
+                            <div id="category-search-results" class="absolute top-full left-0 right-0 bg-card shadow-lg z-50 rounded-b-lg hidden search-results-container mt-1 border border-color"></div>
+                        </div>
                     </div>
+                    ${isAdmin ? `
+                        <div class="mobile-fab">
+                            <button id="add-question-btn-mobile" class="bg-accent text-white px-6 py-3 rounded-lg shadow-lg flex items-center justify-center space-x-2 w-full max-w-xs mx-auto">
+                                <i data-lucide="plus" class="h-5 w-5"></i>
+                                <span>নতুন কন্টেন্ট যোগ করুন</span>
+                            </button>
+                        </div>
+                    ` : ""}
                 </div>
                 <div id="question-list-container"></div>
-                ${isAdmin ? `<button id="add-question-btn" class="fixed bottom-24 right-6 bg-accent text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-3xl">+</button>`: ''}
-            `;
-
+                ${isAdmin ? `
+                    <button id="add-question-btn" class="desktop-fab fixed bottom-20 right-6 bg-accent text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-3xl z-50">
+                        <i data-lucide="plus"></i>
+                    </button>
+                ` : ""}
+            `);
+            
             const qPath = collection(db, "categories", categoryId, "questions");
             let allCategoryContent = [];
 
@@ -833,7 +1233,7 @@
                     id: doc.id,
                     categoryId: categoryId,
                     categoryName: categoryName,
-                     ...doc.data() 
+                    ...doc.data() 
                 }));
                 displayFilteredQuestions(allCategoryContent, categoryId, categoryName);
             });
@@ -841,11 +1241,25 @@
             setupSearchBox('category-search-box', 'category-search-results', () => allCategoryContent);
             
             if(isAdmin){
-                document.getElementById('add-question-btn').addEventListener('click', () => {
-                   navigationHistory.push(() => renderQuestions(categoryId, categoryName));
-                   updateBackButtonVisibility();
-                   renderContentForm(categoryId); 
-                });
+                // ডেস্কটপ FAB
+                const desktopFab = document.getElementById('add-question-btn');
+                if (desktopFab) {
+                    desktopFab.addEventListener('click', () => {
+                        navigationHistory.push(() => renderQuestions(categoryId, categoryName));
+                        updateBackButtonVisibility();
+                        renderContentForm(categoryId); 
+                    });
+                }
+                
+                // মোবাইল FAB
+                const mobileFab = document.getElementById('add-question-btn-mobile');
+                if (mobileFab) {
+                    mobileFab.addEventListener('click', () => {
+                        navigationHistory.push(() => renderQuestions(categoryId, categoryName));
+                        updateBackButtonVisibility();
+                        renderContentForm(categoryId); 
+                    });
+                }
             }
         }
         
@@ -853,154 +1267,204 @@
             const container = document.getElementById('question-list-container');
             if (!container) return;
             container.innerHTML = questions.length === 0 
-                ? `<p class="text-center text-gray-500 mt-8">কোনো প্রশ্ন বা প্রবন্ধ পাওয়া যায়নি।</p>`
-                : `<div class="space-y-4">${questions.map(q => `
-                    <div class="bg-card shadow-md rounded-lg p-4 cursor-pointer hover:shadow-xl transition-shadow question-card" data-id="${q.id}">
+                ? `<p class="text-center text-gray-500 mt-8">কোনো প্রশ্ন বা প্রবন্ধ পাওয়া যায়নি।</p>`
+                : `<div class="space-y-4">${questions.map(q => 
+                    `<div class="bg-card shadow-md rounded-lg p-4 cursor-pointer hover:shadow-xl transition-shadow question-card" data-id="${q.id}">
                         <h3 class="text-xl font-semibold text-accent">${q.title}</h3>
+                        <p class="text-sm text-gray-500 mt-1">${q.type === 'article' ? 'প্রবন্ধ' : 'প্রশ্ন'}</p>
                     </div>`).join('')}</div>`;
-            
+
             container.querySelectorAll('.question-card').forEach(card => {
-                card.addEventListener('click', (e) => {
-                   const contentId = e.currentTarget.dataset.id;
-                   const contentData = questions.find(q => q.id === contentId);
-                   navigationHistory.push(() => renderQuestions(categoryId, categoryName));
-                   updateBackButtonVisibility();
-                   renderContentDetail(categoryId, contentId, contentData);
+                card.addEventListener('click', () => {
+                    const questionId = card.dataset.id;
+                    navigationHistory.push(() => renderQuestions(categoryId, categoryName));
+                    updateBackButtonVisibility();
+                    renderContentDetail(categoryId, questionId);
                 });
             });
         }
-        
-        async function renderContentDetail(categoryId, contentId, contentData) {
-            let data = contentData;
-            if (!data) {
+
+        async function renderContentDetail(categoryId, contentId) {
+            try {
                 const docSnap = await getDoc(doc(db, "categories", categoryId, "questions", contentId));
-                if (docSnap.exists()) data = docSnap.data();
-                else { mainContent.innerHTML = `<p>কন্টেন্ট পাওয়া যায়নি।</p>`; return; }
-            }
-            
-            const type = data.type || 'question'; // Default to question if type is not set
+                if (!docSnap.exists()) {
+                    renderMainContent('<p class="text-center text-red-500 p-4">কন্টেন্ট পাওয়া যায়নি।</p>');
+                    return;
+                }
 
-            let contentHTML = '';
-            if (type === 'article') {
-                contentHTML = `
-                    <p>${data.content ? data.content.replace(/\n/g, '<br>') : ''}</p>
-                `;
-            } else { // 'question'
-                contentHTML = `
-                    <p class="font-semibold">প্রশ্ন:</p>
-                    <p>${data.question ? data.question.replace(/\n/g, '<br>') : ''}</p>
-                    <hr class="my-4 border-color">
-                    <p class="font-semibold">উত্তর:</p>
-                    <div class="arabic-text text-right">${data.answerArabic ? data.answerArabic.replace(/\n/g, '<br>') : ''}</div>
-                    <p>${data.answer ? data.answer.replace(/\n/g, '<br>') : ''}</p>
-                `;
-            }
+                const data = docSnap.data();
+                let contentHTML = '';
 
-            mainContent.innerHTML = `
-                <div class="bg-card p-6 rounded-lg shadow-lg">
-                    <h2 class="text-3xl font-bold mb-4 text-accent">${data.title}</h2>
-                    <div class="text-lg space-y-4 break-words">
-                        ${contentHTML}
+                if (data.type === 'article') {
+                    contentHTML = `
+                        <div>${data.content ? data.content : ""}</div>`;
+                } else {
+                    contentHTML = `
+                        <p class="font-semibold">প্রশ্ন:</p>
+                        <div>${data.question ? data.question : ""}</div>
                         <hr class="my-4 border-color">
-                        <p><strong>রেফারেন্স:</strong> ${data.reference || ''}</p>
-                        <p><strong>ট্যাগ:</strong> ${(data.tags || []).map(tag => `<span class="bg-gray-200 text-gray-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded">${tag}</span>`).join('')}</p>
-                    </div>
-                     ${isAdmin ? `<div class="mt-6 flex space-x-2">
-                        <button id="edit-q-btn" class="bg-blue-500 text-white px-4 py-2 rounded">সম্পাদনা</button>
-                        <button id="delete-q-btn" class="bg-red-500 text-white px-4 py-2 rounded">মুছে ফেলুন</button>
-                    </div>` : ''}
-                </div>`;
-            
-            if(isAdmin) {
-                document.getElementById('edit-q-btn').addEventListener('click', () => {
-                    navigationHistory.push(() => renderContentDetail(categoryId, contentId, data));
+                        <p class="font-semibold">উত্তর:</p>
+                        <div class="arabic-text">${data.answerArabic ? data.answerArabic : ""}</div>
+                        <div>${data.answer ? data.answer : ""}</div>`;
+                }
+
+                // ট্যাগ ক্লিক হ্যান্ডলার
+                const tagClickHandler = (tag) => {
+                    navigationHistory.push(() => renderContentDetail(categoryId, contentId));
                     updateBackButtonVisibility();
-                    renderContentForm(categoryId, contentId, data);
-                });
-                document.getElementById('delete-q-btn').addEventListener('click', () => {
-                    showConfirm('কন্টেন্ট মুছে ফেলুন', 'আপনি কি সত্যিই এই আইটেমটি মুছে ফেলতে চান?', () => {
-                        deleteDoc(doc(db, "categories", categoryId, "questions", contentId)).then(() => {
-                            fetchAllContentForSearch();
-                            goBack();
+                    renderContentByTag(tag);
+                };
+
+                renderMainContent(`                
+                    <div class="bg-card p-6 rounded-lg shadow-lg">                     
+                        <h2 class="text-3xl font-bold mb-4 text-accent">${data.title}</h2>                     
+                        <div class="text-lg space-y-4 break-words">                         
+                            ${contentHTML}                         
+                            <hr class="my-4 border-color">                         
+                            <p><strong>রেফারেন্স:</strong> ${data.reference || ""}</p>                         
+                            <p><strong>ট্যাগ:</strong> ${(data.tags || []).map(tag => 
+                                `<span class="tag-link bg-gray-200 text-gray-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded" onclick="tagClickHandler('${tag}')">${tag}</span>`
+                            ).join("")}</p>                     
+                        </div>                     
+                        ${isAdmin ? `<div class="mt-6 flex space-x-2">
+                            <button id="edit-q-btn" class="bg-blue-500 text-white px-4 py-2 rounded">সম্পাদনা</button>
+                            <button id="delete-q-btn" class="bg-red-500 text-white px-4 py-2 rounded">মুছে ফেলুন</button>
+                        </div>` : ""}                 
+                    </div>
+                `);
+                
+                // ট্যাগ ক্লিক হ্যান্ডলার ফাংশন গ্লোবালি অ্যাক্সেসযোগ্য করতে
+                window.tagClickHandler = tagClickHandler;
+                
+                if(isAdmin) {
+                    document.getElementById('edit-q-btn').addEventListener('click', () => {
+                        navigationHistory.push(() => renderContentDetail(categoryId, contentId, data));
+                        updateBackButtonVisibility();
+                        renderContentForm(categoryId, contentId, data);
+                    });
+                    document.getElementById('delete-q-btn').addEventListener('click', () => {
+                        showConfirm("কন্টেন্ট মুছে ফেলুন", "আপনি কি সত্যিই এই আইটেমটি মুছে ফেলতে চান?", () => {
+                            deleteDoc(doc(db, "categories", categoryId, "questions", contentId)).then(() => {
+                                fetchAllContentForSearch();
+                                goBack();
+                            });
                         });
                     });
-                });
+                }
+            } catch (error) {
+                console.error("Error rendering content detail:", error);
+                renderMainContent('<p class="text-center text-red-500 p-4">কন্টেন্ট লোড করতে সমস্যা হচ্ছে।</p>');
             }
+        }
+        
+        // ট্যাগ দ্বারা কন্টেন্ট ফিল্টার ফাংশন
+        function renderContentByTag(tag) {
+            const filteredContent = allSearchableContent.filter(item => 
+                item.tags && item.tags.includes(tag)
+            );
+            
+            renderMainContent(`
+                <div class="bg-card p-6 rounded-lg shadow-lg mb-6">
+                    <h2 class="text-3xl font-bold text-accent mb-2">ট্যাগ: "${tag}"</h2>
+                    <p class="text-lg mb-4">এই ট্যাগের সাথে সম্পর্কিত ${filteredContent.length}টি কন্টেন্ট পাওয়া গেছে</p>
+                </div>
+                <div class="space-y-4">
+                    ${filteredContent.length > 0 ? 
+                        filteredContent.map(item => `
+                            <div class="bg-card shadow-md rounded-lg p-4 cursor-pointer hover:shadow-xl transition-shadow" onclick="(() => {
+                                navigationHistory.push(() => renderContentByTag('${tag}'));
+                                updateBackButtonVisibility();
+                                renderContentDetail('${item.categoryId}', '${item.id}');
+                            })()">
+                                <h3 class="text-xl font-semibold text-accent">${item.title}</h3>
+                                <p class="text-sm text-gray-500 mt-1">${item.type === 'article' ? 'প্রবন্ধ' : 'প্রশ্ন'} - ${item.categoryName}</p>
+                            </div>
+                        `).join('') :
+                        '<p class="text-center text-gray-500 p-4">এই ট্যাগের সাথে কোনো কন্টেন্ট পাওয়া যায়নি।</p>'
+                    }
+                </div>
+            `);
         }
         
         function renderContentForm(categoryId, contentId = null, data = {}) {
             const type = data.type || 'question';
             
-            mainContent.innerHTML = `
-                <div class="bg-card p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
-                    <h2 class="text-2xl font-bold mb-4">${contentId ? 'কন্টেন্ট সম্পাদনা' : 'নতুন কন্টেন্ট'}</h2>
-                    
-                    <div class="mb-6">
-                        <label class="font-semibold mb-2 block">কন্টেন্টের ধরণ:</label>
-                        <div class="flex rounded-md shadow-sm">
-                            <button id="type-select-question" class="px-4 py-2 text-sm font-medium rounded-l-md w-1/2 ${type === 'question' ? 'bg-accent text-white' : 'bg-main'}">প্রশ্ন</button>
-                            <button id="type-select-article" class="px-4 py-2 text-sm font-medium rounded-r-md w-1/2 ${type === 'article' ? 'bg-accent text-white' : 'bg-main'}">প্রবন্ধ</button>
-                        </div>
-                    </div>
-
-                    <div id="form-fields-container"></div>
-                    
-                    <div class="mt-6 flex space-x-4">
-                        <button id="save-q-btn" class="bg-green-600 text-white px-6 py-2 rounded">সংরক্ষণ করুন</button>
-                        <button id="cancel-q-btn" class="bg-gray-500 text-white px-6 py-2 rounded">বাতিল</button>
-                    </div>
-                </div>
-            `;
+            renderMainContent(`                 
+                <div class="bg-card p-6 rounded-lg shadow-lg max-w-2xl mx-auto">                     
+                    <h2 class="text-2xl font-bold mb-4">${contentId ? "কন্টেন্ট সম্পাদনা" : "নতুন কন্টেন্ট"}</h2>                     
+                    <div class="mb-6">                         
+                        <label class="font-semibold mb-2 block">কন্টেন্টের ধরণ:</label>                         
+                        <div class="flex rounded-md shadow-sm">                             
+                            <button id="type-select-question" class="px-4 py-2 text-sm font-medium rounded-l-md w-1/2 ${type === 'question' ? 'bg-accent text-white' : 'bg-main'}">প্রশ্ন</button>                             
+                            <button id="type-select-article" class="px-4 py-2 text-sm font-medium rounded-r-md w-1/2 ${type === 'article' ? 'bg-accent text-white' : 'bg-main'}">প্রবন্ধ</button>                         
+                        </div>                     
+                    </div>                     
+                    <div id="form-fields-container"></div>                     
+                    <div class="mt-6 flex space-x-4">                         
+                        <button id="save-q-btn" class="bg-green-600 text-white px-6 py-2 rounded">সংরক্ষণ করুন</button>                         
+                        <button id="cancel-q-btn" class="bg-gray-500 text-white px-6 py-2 rounded">বাতিল</button>                     
+                    </div>                 
+                </div>`);
 
             const formContainer = document.getElementById('form-fields-container');
             const questionBtn = document.getElementById('type-select-question');
             const articleBtn = document.getElementById('type-select-article');
 
             const renderFormFields = (selectedType) => {
-                let fieldsHTML = `
-                    <input id="q-title" type="text" placeholder="শিরোনাম" value="${data.title || ''}" class="w-full p-2 border border-color rounded bg-main placeholder-dark mb-4">
-                `;
-
+                let fieldsHTML = `<input id="q-title" type="text" placeholder="শিরোনাম" value="${data.title || ""}" class="w-full p-2 border border-color rounded bg-main placeholder-dark mb-4">`;
                 if (selectedType === 'article') {
-                    fieldsHTML += `
-                        <textarea id="article-content" placeholder="প্রবন্ধের বিস্তারিত" rows="10" class="w-full p-2 border border-color rounded bg-main placeholder-dark">${data.content || ''}</textarea>
-                    `;
-                } else { // question
-                    fieldsHTML += `
-                        <textarea id="q-question" placeholder="প্রশ্ন" rows="3" class="w-full p-2 border border-color rounded bg-main placeholder-dark mb-4">${data.question || ''}</textarea>
-                        <textarea id="q-answer-arabic" placeholder="উত্তর (আরবি)" rows="3" class="w-full p-2 border border-color rounded bg-main placeholder-dark arabic-text mb-4">${data.answerArabic || ''}</textarea>
-                        <textarea id="q-answer" placeholder="উত্তর (বাংলা)" rows="6" class="w-full p-2 border border-color rounded bg-main placeholder-dark">${data.answer || ''}</textarea>
-                    `;
+                    fieldsHTML += `<div class="editor-wrapper mb-4">
+                        <div id="article-content" class="rich-text-editor" contenteditable="true" placeholder="প্রবন্ধের বিস্তারিত">${data.content || ""}</div>
+                        <i data-lucide="maximize" class="fullscreen-btn"></i>
+                    </div>`;
+                } else {
+                    fieldsHTML += `<div class="editor-wrapper mb-4">
+                        <div id="q-question" class="rich-text-editor" contenteditable="true" placeholder="প্রশ্ন">${data.question || ""}</div>
+                        <i data-lucide="maximize" class="fullscreen-btn"></i>
+                    </div>
+                    <div class="editor-wrapper mb-4">
+                        <div id="q-answer-arabic" class="rich-text-editor arabic-text" contenteditable="true" placeholder="উত্তর (আরবি)">${data.answerArabic || ""}</div>
+                        <i data-lucide="maximize" class="fullscreen-btn"></i>
+                    </div>
+                    <div class="editor-wrapper mb-4">
+                        <div id="q-answer" class="rich-text-editor" contenteditable="true" placeholder="উত্তর (বাংলা)">${data.answer || ""}</div>
+                        <i data-lucide="maximize" class="fullscreen-btn"></i>
+                    </div>`;
                 }
-
-                fieldsHTML += `
-                    <input id="q-reference" type="text" placeholder="রেফারেন্স" value="${data.reference || ''}" class="w-full p-2 border border-color rounded bg-main placeholder-dark mt-4">
-                    <input id="q-tags" type="text" placeholder="ট্যাগ (কমা দিয়ে আলাদা করুন)" value="${data.tags ? data.tags.join(', ') : ''}" class="w-full p-2 border border-color rounded bg-main placeholder-dark mt-4">
-                `;
+                fieldsHTML += `<input id="q-reference" type="text" placeholder="রেফারেন্স" value="${data.reference || ""}" class="w-full p-2 border border-color rounded bg-main placeholder-dark mt-4">
+                    <input id="q-tags" type="text" placeholder="ট্যাগ (কমা দিয়ে আলাদা করুন)" value="${data.tags ? data.tags.join(", ") : ""}" class="w-full p-2 border border-color rounded bg-main placeholder-dark mt-4">`;
                 formContainer.innerHTML = fieldsHTML;
+                lucide.createIcons();
+                
+                formContainer.querySelectorAll('.fullscreen-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const editorId = e.target.previousElementSibling.id;
+                        openFullscreenEditor(editorId);
+                    });
+                });
             };
             
             renderFormFields(type);
 
             questionBtn.addEventListener('click', () => {
-                questionBtn.classList.replace('bg-main', 'bg-accent');
-                questionBtn.classList.add('text-white');
-                articleBtn.classList.replace('bg-accent', 'bg-main');
-                articleBtn.classList.remove('text-white');
+                questionBtn.classList.replace("bg-main", "bg-accent");
+                questionBtn.classList.add("text-white");
+                articleBtn.classList.replace("bg-accent", "bg-main");
+                articleBtn.classList.remove("text-white");
                 renderFormFields('question');
             });
 
             articleBtn.addEventListener('click', () => {
-                articleBtn.classList.replace('bg-main', 'bg-accent');
-                articleBtn.classList.add('text-white');
-                questionBtn.classList.replace('bg-accent', 'bg-main');
-                questionBtn.classList.remove('text-white');
+                articleBtn.classList.replace("bg-main", "bg-accent");
+                articleBtn.classList.add("text-white");
+                questionBtn.classList.replace("bg-accent", "bg-main");
+                questionBtn.classList.remove("text-white");
                 renderFormFields('article');
             });
             
             document.getElementById('cancel-q-btn').addEventListener('click', goBack);
             document.getElementById('save-q-btn').addEventListener('click', () => {
-                const selectedType = articleBtn.classList.contains('bg-accent') ? 'article' : 'question';
+                const selectedType = articleBtn.classList.contains("bg-accent") ? 'article' : 'question';
                 const contentData = {
                     title: document.getElementById('q-title').value,
                     reference: document.getElementById('q-reference').value,
@@ -1010,11 +1474,11 @@
                 };
 
                 if (selectedType === 'article') {
-                    contentData.content = document.getElementById('article-content').value;
+                    contentData.content = document.getElementById('article-content').innerHTML;
                 } else {
-                    contentData.question = document.getElementById('q-question').value;
-                    contentData.answerArabic = document.getElementById('q-answer-arabic').value;
-                    contentData.answer = document.getElementById('q-answer').value;
+                    contentData.question = document.getElementById('q-question').innerHTML;
+                    contentData.answerArabic = document.getElementById('q-answer-arabic').innerHTML;
+                    contentData.answer = document.getElementById('q-answer').innerHTML;
                 }
 
                 if (contentId) {
@@ -1032,15 +1496,16 @@
             });
         }
         
-        // --- স্লাইডার টেক্সট ম্যানেজমেন্ট ফাংশন ---
+        // === renderMarqueeManagementPage ফাংশন ===
         function renderMarqueeManagementPage() {
-            mainContent.innerHTML = `
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-3xl font-bold text-accent">স্লাইডার টেক্সট ম্যানেজমেন্ট</h2>
-                    <button id="add-new-marquee-btn" class="bg-accent text-white px-4 py-2 rounded">নতুন যোগ করুন</button>
-                </div>
-                <div id="marquee-list-container" class="space-y-4"></div>`;
-
+            renderMainContent(                 
+                `<div class="flex justify-between items-center mb-6">                     
+                    <h2 class="text-3xl font-bold text-accent">স্লাইডার টেক্সট ম্যানেজমেন্ট</h2>                     
+                    <button id="add-new-marquee-btn" class="bg-accent text-white px-4 py-2 rounded">নতুন যোগ করুন</button>                 
+                </div>                 
+                <div id="marquee-list-container" class="space-y-4"></div>`
+            );
+            
             document.getElementById('add-new-marquee-btn').addEventListener('click', () => {
                 navigationHistory.push(renderMarqueeManagementPage);
                 updateBackButtonVisibility();
@@ -1048,60 +1513,81 @@
             });
 
             const container = document.getElementById('marquee-list-container');
+            
+            // ইভেন্ট ডেলিগেশন ব্যবহার করে ডায়নামিক এলিমেন্টে ইভেন্ট হ্যান্ডলিং
+            container.addEventListener('click', (e) => {
+                // মুছে ফেলুন বাটন হ্যান্ডলিং
+                if (e.target.closest('.delete-marquee-btn')) {
+                    const btn = e.target.closest('.delete-marquee-btn');
+                    const docId = btn.dataset.id;
+                    showConfirm("টেক্সট মুছে ফেলুন", "আপনি কি এই টেক্সটটি মুছে ফেলতে চান?", () => {
+                        deleteDoc(doc(db, "marqueeTexts", docId)).then(() => {
+                            showToast('টেক্সট সফলভাবে মুছে ফেলা হয়েছে!');
+                        });
+                    });
+                }
+                
+                // সম্পাদনা বাটন হ্যান্ডলিং
+                if (e.target.closest('.edit-marquee-btn')) {
+                    const btn = e.target.closest('.edit-marquee-btn');
+                    const docId = btn.dataset.id;
+                    getDoc(doc(db, "marqueeTexts", docId)).then((docSnap) => {
+                        if (docSnap.exists()) {
+                            navigationHistory.push(renderMarqueeManagementPage);
+                            updateBackButtonVisibility();
+                            renderMarqueeForm(docId, docSnap.data());
+                        }
+                    });
+                }
+            });
+
             onSnapshot(collection(db, "marqueeTexts"), (snapshot) => {
-                if (snapshot.empty) { container.innerHTML = '<p>কোনো টেক্সট পাওয়া যায়নি।</p>'; return; }
+                if (snapshot.empty) {
+                    container.innerHTML = "<p class='text-center p-4'>কোনো টেক্সট পাওয়া যায়নি।</p>";
+                    return;
+                }
+                
                 container.innerHTML = snapshot.docs.map(doc => {
                     const data = doc.data();
-                    return `<div class="bg-card p-4 rounded-lg shadow-md flex justify-between items-center">
-                        <div><p class="font-semibold">${data.content}</p><p class="text-sm text-gray-500">স্ট্যাটাস: ${data.active ? 'সক্রিয়' : 'নিষ্ক্রিয়'}</p></div>
-                        <div class="flex space-x-2">
-                            <button class="edit-marquee-btn bg-blue-500 text-white p-2 rounded" data-id="${doc.id}">সম্পাদনা</button>
-                            <button class="delete-marquee-btn bg-red-500 text-white p-2 rounded" data-id="${doc.id}">মুছে ফেলুন</button>
-                        </div></div>`;
-                }).join('');
+                    return `
+                        <div class="bg-card p-4 rounded-lg shadow-md flex justify-between items-center">
+                            <div>
+                                <p class="font-semibold">${data.content}</p>
+                                <p class="text-sm text-gray-500">স্ট্যাটাস: ${data.active ? "সক্রিয়" : "নিষ্ক্রিয়"}</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="edit-marquee-btn bg-blue-500 text-white p-2 rounded" data-id="${doc.id}">
+                                    <i data-lucide="pencil" class="h-4 w-4"></i>
+                                </button>
+                                <button class="delete-marquee-btn bg-red-500 text-white p-2 rounded" data-id="${doc.id}">
+                                    <i data-lucide="trash-2" class="h-4 w-4"></i>
+                                </button>
+                            </div>
+                        </div>`;
+                }).join("");
 
-                container.querySelectorAll('.edit-marquee-btn').forEach(btn => btn.addEventListener('click', async (e) => {
-                    const docId = e.currentTarget.dataset.id;
-                    const docSnap = await getDoc(doc(db, "marqueeTexts", docId));
-                    if(docSnap.exists()){
-                       navigationHistory.push(renderMarqueeManagementPage);
-                       updateBackButtonVisibility();
-                       renderMarqueeForm(docId, docSnap.data());
-                    }
-                }));
-                container.querySelectorAll('.delete-marquee-btn').forEach(btn => btn.addEventListener('click', (e) => {
-                    showConfirm('টেক্সট মুছে ফেলুন', 'আপনি কি এই টেক্সটটি মুছে ফেলতে চান?', () => deleteDoc(doc(db, "marqueeTexts", e.currentTarget.dataset.id)));
-                }));
+                // আইকনগুলি রিফ্রেশ করুন
+                lucide.createIcons();
             });
         }
         
         async function renderMarqueeForm(docId = null, data = {}) {
             const categories = await getDocs(collection(db, "categories"));
-            const categoryOptions = `<option value="">ক্যাটাগরি সিলেক্ট করুন</option>` + categories.docs.map(doc => `<option value="${doc.id}" ${data.categoryId === doc.id ? 'selected' : ''}>${doc.data().name}</option>`).join('');
-
-            mainContent.innerHTML = `
-                <div class="bg-card p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
-                    <h2 class="text-2xl font-bold mb-6">${docId ? 'টেক্সট সম্পাদনা' : 'নতুন টেক্সট'}</h2>
-                    <div class="space-y-4">
-                        <textarea id="marquee-content-input" placeholder="স্লাইডারের টেক্সট" rows="3" class="w-full p-2 border border-color rounded bg-main placeholder-dark">${data.content || ''}</textarea>
-                        <select id="marquee-category-select" class="w-full p-2 border border-color rounded bg-main">${categoryOptions}</select>
-                        <select id="marquee-question-select" class="w-full p-2 border border-color rounded bg-main"><option value="">প্রশ্ন সিলেক্ট করুন</option></select>
-                        <div class="flex items-center"><input id="marquee-active-checkbox" type="checkbox" class="h-4 w-4 rounded" ${data.active ? 'checked' : ''}><label for="marquee-active-checkbox" class="ml-2">সক্রিয়</label></div>
-                    </div>
-                    <div class="mt-6 flex space-x-4">
-                        <button id="save-marquee-btn" class="bg-green-600 text-white px-6 py-2 rounded">সংরক্ষণ</button>
-                        <button id="cancel-marquee-btn" class="bg-gray-500 text-white px-6 py-2 rounded">বাতিল</button>
-                    </div>
-                </div>`;
+            const categoryOptions = "<option value=\"\">ক্যাটাগরি সিলেক্ট করুন</option>" + categories.docs.map(doc => `<option value="${doc.id}" ${data.categoryId === doc.id ? "selected" : ""}>${doc.data().name}</option>`).join("");
+            
+            renderMainContent(`                 <div class="bg-card p-6 rounded-lg shadow-lg max-w-2xl mx-auto">                     <h2 class="text-2xl font-bold mb-6">${docId ? "টেক্সট সম্পাদনা" : "নতুন টেক্সট"}</h2>                     <div class="space-y-4">                         <textarea id="marquee-content-input" placeholder="স্লাইডারের টেক্সট" rows="3" class="w-full p-2 border border-color rounded bg-main placeholder-dark">${data.content || ""}</textarea>                         <select id="marquee-category-select" class="w-full p-2 border border-color rounded bg-main">${categoryOptions}</select>                         <select id="marquee-question-select" class="w-full p-2 border border-color rounded bg-main"><option value="">প্রশ্ন সিলেক্ট করুন</option></select>                         <div class="flex items-center"><input id="marquee-active-checkbox" type="checkbox" class="h-4 w-4 rounded" ${data.active ? "checked" : ""}><label for="marquee-active-checkbox" class="ml-2">সক্রিয়</label></div>                     </div>                     <div class="mt-6 flex space-x-4">                         <button id="save-marquee-btn" class="bg-green-600 text-white px-6 py-2 rounded">সংরক্ষণ</button>                         <button id="cancel-marquee-btn" class="bg-gray-500 text-white px-6 py-2 rounded">বাতিল</button>                     </div>                 </div>`);
             
             const categorySelect = document.getElementById('marquee-category-select');
             const questionSelect = document.getElementById('marquee-question-select');
 
             const populateQuestions = async (categoryId) => {
-                if (!categoryId) { questionSelect.innerHTML = '<option value="">প্রশ্ন সিলেক্ট করুন</option>'; return; }
+                if (!categoryId) {
+                    questionSelect.innerHTML = '<option value="">প্রশ্ন সিলেক্ট করুন</option>';
+                    return;
+                }
                 questionSelect.innerHTML = '<option value="">লোড হচ্ছে...</option>';
                 const questions = await getDocs(collection(db, "categories", categoryId, "questions"));
-                questionSelect.innerHTML = '<option value="">প্রশ্ন সিলেক্ট করুন</option>' + questions.docs.map(doc => `<option value="${doc.id}" ${data.questionId === doc.id ? 'selected' : ''}>${doc.data().title}</option>`).join('');
+                questionSelect.innerHTML = '<option value="">প্রশ্ন সিলেক্ট করুন</option>' + questions.docs.map(doc => `<option value="${doc.id}" ${data.questionId === doc.id ? "selected" : ""}>${doc.data().title}</option>`).join("");
             };
 
             if (data.categoryId) populateQuestions(data.categoryId);
@@ -1115,35 +1601,37 @@
                     active: document.getElementById('marquee-active-checkbox').checked,
                     updatedAt: serverTimestamp(),
                 };
-                const promise = docId ? updateDoc(doc(db, "marqueeTexts", docId), marqueeData) : addDoc(collection(db, "marqueeTexts"), {...marqueeData, createdAt: serverTimestamp()});
+                const promise = docId ? updateDoc(doc(db, "marqueeTexts", docId), marqueeData) : addDoc(collection(db, "marqueeTexts"), { ...marqueeData, createdAt: serverTimestamp() });
                 promise.then(goBack);
             });
         }
 
-        // অ্যাপ শুরু
-        document.addEventListener('DOMContentLoaded', () => {
+        // --- অ্যাপ শুরু ---
+        function startApp() {
+            // থিম সেটআপ
             const savedTheme = localStorage.getItem('theme') || 'light';
             applyTheme(savedTheme);
-            renderHomePage();
-            fetchCategories();
-            renderAdminUI();
             
-            // Scroll to Top Logic
+            // আইকন ইনিশিয়ালাইজেশন
+            lucide.createIcons();
+            
+            // সরাসরি হোম পেজ রেন্ডার করুন
+            renderHomePage();
+            
+            // স্ক্রল টু টপ বাটন সেটআপ
             const scrollToTopBtn = document.getElementById('scroll-to-top-btn');
-            mainContent.addEventListener('scroll', () => {
-                if (mainContent.scrollTop > 200) {
-                    scrollToTopBtn.classList.remove('hidden');
-                } else {
-                    scrollToTopBtn.classList.add('hidden');
-                }
-            });
-            scrollToTopBtn.addEventListener('click', () => {
-                mainContent.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
+            if (scrollToTopBtn) {
+                mainContent.addEventListener('scroll', () => {
+                    scrollToTopBtn.classList.toggle('hidden', mainContent.scrollTop <= 200);
                 });
-            });
-        });
+                scrollToTopBtn.addEventListener('click', () => {
+                    mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        }
+
+        // DOM লোড হওয়ার সাথে সাথে অ্যাপ শুরু করুন
+        document.addEventListener('DOMContentLoaded', startApp);
 
     </script>
 </body>
